@@ -18,6 +18,7 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rm_competition_interfaces</exec_depend>
   <exec_depend>rm_localization_adapters</exec_depend>
   <exec_depend>rm_serial_driver</exec_depend>
   <exec_depend>rclpy</exec_depend>
