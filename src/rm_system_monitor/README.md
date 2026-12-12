@@ -11,8 +11,11 @@ are ready for a competition mission.
 Localization health is consumed from reliable/volatile `/localization/status`
 (`LocalizationStatus`), with instance/time/sequence validation and a 1.0 s
 steady-clock and source-deadline lease. Cached Bool is no longer a localization
-input. All other inputs retain their previous behavior; this change alone does
-not establish final serial authorization or physical stopping.
+input.
+
+Odometry and the selected obstacle input (PointCloud2 or LaserScan) each use
+their own source timestamp and steady receipt time. See the
+[readiness timing contract](../../docs/contracts/topic_contract_2027.md#readiness-input-freshness).
 
 ## New-car hardware acceptance capture
 

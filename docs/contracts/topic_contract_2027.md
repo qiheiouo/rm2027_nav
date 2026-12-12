@@ -229,6 +229,17 @@ Mission or BT nodes must not overwrite `/cmd_vel` directly unless a later docume
 
 `/chassis/twist_raw` may be used for feedback, diagnostics, slip detection, or future low-weight fusion. It must not become the primary localization source.
 
+## Readiness input freshness
+
+For `/system/readiness`, the monitor checks `lio` and `obstacle_input` independently.
+Odometry and the selected PointCloud2 or LaserScan must use the monitor's ROS
+clock domain. Each `header.stamp` must be positive, correctly formed and newer
+than that stream's last accepted stamp. Both source age in ROS time and elapsed
+steady time since receipt must be within `data_timeout_sec` (default 0.5 s).
+A stale, future, malformed or replayed sample immediately invalidates that input.
+After ROS time rolls back, readiness requires the clock to catch up to its
+previous maximum and a new valid sample. The monitor only reports status.
+
 ## Localization status lifetime
 
 `/localization/amcl_backend_valid/status` and
