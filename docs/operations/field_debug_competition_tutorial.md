@@ -26,7 +26,7 @@ the remote, clear floor space and a known working manual takeover.
 Open a host terminal in the repository:
 
 ```bash
-cd ~/rm2027_navigation
+cd ~/projects/rm2027_navigation_clean
 git status --short --branch
 ```
 
@@ -83,17 +83,9 @@ test -r /dev/ttyACM0 && test -w /dev/ttyACM0 && echo SERIAL_RW_OK
 
 Stop if `SERIAL_RW_OK` is not printed.
 
-Install dependencies and build the workspace. A full build is intentional for
-the first run because the launch also needs description, Livox, LIO, map,
-localization, Nav2 configuration and serial packages:
-
-```bash
-rosdep install --from-paths src --ignore-src -r -y
-
-colcon build --symlink-install
-
-source install/setup.bash
-```
+Follow [Validate Packages](docker_usage.md#validate-packages) and
+[Build](docker_usage.md#build) in this Humble container. Build the full Humble
+package set and source `install/setup.bash` before checking the launch arguments.
 
 Confirm the new launch arguments are installed:
 

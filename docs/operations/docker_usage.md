@@ -32,22 +32,26 @@ If `docker run hello-world` requires `sudo`, either use `sudo docker ...` or add
 From the repository root:
 
 ```bash
-cd rm2027_navigation
 git submodule update --init --recursive
 USER_UID=$(id -u) USER_GID=$(id -g) docker compose -f docker/docker-compose.yml build
 ```
 
 The UID/GID arguments help the container write `build/`, `install/`, and `log/` with the host user's ownership.
 
-If the target network cannot access GitHub during image build, provide a reviewed Livox-SDK2 mirror:
+For a reviewed Livox-SDK2 mirror, set `LIVOX_SDK2_MIRROR` to its URL.
+The Dockerfile checks the full pinned commit ID after fetching.
 
 ```bash
 USER_UID=$(id -u) USER_GID=$(id -g) docker compose -f docker/docker-compose.yml build \
-  --build-arg LIVOX_SDK2_REPO=<reviewed-mirror-url> \
-  --build-arg LIVOX_SDK2_REF=<reviewed-branch-or-tag>
+  --build-arg LIVOX_SDK2_REPO="${LIVOX_SDK2_MIRROR:?Set the reviewed mirror URL}"
 ```
 
 ## Start Shell
+
+Reserve the mounted workspace's `build/`, `install/` and `log/` for Humble.
+The entrypoint sources an existing `install/setup.bash`. Keep the
+[Jazzy simulation](../../src/rm_new_car_simulation/README.md) in a separate
+environment with separate output directories and ROS domain.
 
 ```bash
 USER_UID=$(id -u) USER_GID=$(id -g) docker compose -f docker/docker-compose.yml run --rm rm2027_nav
@@ -68,41 +72,26 @@ survive container recreation without being committed to Git.
 
 ## Validate Packages
 
-Inside the container:
+Run these commands in the Humble container. Use the same package selection for
+rosdep and colcon so that rosdep also skips the Jazzy Gazebo dependencies.
 
 ```bash
 sudo apt-get update
 rosdep update
-rosdep install --from-paths src --ignore-src -r -y
-colcon list
+mapfile -t humble_paths < <(colcon list --base-paths src --packages-ignore rm_new_car_simulation --paths-only)
+rosdep install --from-paths "${humble_paths[@]}" --ignore-src -r -y
 ```
 
-The image already installs the current Livox driver build dependencies, including Livox-SDK2, `libaprutil1-dev`, and `ros-humble-pcl-conversions`. The `sudo apt-get update` step is still kept before `rosdep install` so a fresh container has valid apt package indexes if future dependencies are added.
-
-Expected packages:
-
-```text
-livox_ros_driver2
-fast_lio_multi
-rm_localization_adapters
-rm_chassis_interface
-rm_description
-rm_nav_config
-rm_navigation_bringup
-rm_mid360_driver_bridge
-rm_lio_bringup
-rm_relocalization_bridge
-rm_map_tools
-rm_serial_driver
-rm_simulation
-```
+The package paths must include `src/fast_lio_multi` and
+`src/livox_ros_driver2_humble/src`. If either is missing, initialize the
+submodules on the host before building.
 
 ## Build
 
 Inside the container:
 
 ```bash
-colcon build --symlink-install
+colcon build --base-paths src --symlink-install --packages-ignore rm_new_car_simulation
 source install/setup.bash
 ```
 
@@ -124,7 +113,7 @@ colcon test-result --verbose
 If the target machine is slow:
 
 ```bash
-colcon build --symlink-install --executor sequential
+colcon build --base-paths src --symlink-install --packages-ignore rm_new_car_simulation --executor sequential
 source install/setup.bash
 ```
 
@@ -232,16 +221,6 @@ The stub should log a mock chassis command. It must not publish localization TF,
 
 ## Hardware Notes
 
-This default Docker setup intentionally does not mount `/dev` and does not require privileged mode.
-
-Future real-hardware validation may need:
-
-```text
-network_mode: host
-privileged: true
-/dev mounted into the container
-Livox network interface and PTP/GPS time sync setup
-serial device permissions
-```
-
-Those settings belong to Phase 2 hardware validation and should be added through a documented override file, not silently mixed into the default compile container.
+The default Compose service uses host networking and IPC. It does not mount
+serial devices or run privileged. Device mappings belong in the explicit
+hardware override, outside the default build and test session.

@@ -9,7 +9,8 @@
 - First deterministic repair pin: `ae5bef29c89ba7a1004d75657db482bb277e603a`
 - Final-freeze pin before this exception: `69f1070328c431f4c7b8bd586eca074141da3aae`
 - AUD-059 local repair pin: `9aa8c79ef064eafe0fae1308888248be7efa1d2e`
-- AUD-059 local repair branch: `codex/aud059-invalid-imu-init-20261020`
+- Maintained fork `https://github.com/qiheiouo/FAST_LIO_MULTI_ROS2.git`
+- Published AUD-059 branch `archive/rm2027-aud059-20261020`
 - License: GPL-2.0
 - ROS version: ROS2 Humble on Ubuntu 22.04 is documented by upstream.
 
@@ -23,9 +24,8 @@ The repository contains one nested submodule:
 Clone with all dependencies:
 
 ```bash
-git clone --recurse-submodules https://gitee.com/qiheiovo/rm2027_navigation.git
-cd rm2027_navigation
-git submodule update --init --recursive
+git clone --recurse-submodules git@github.com:qiheiouo/rm2027_nav.git rm2027_navigation_clean
+cd rm2027_navigation_clean
 ```
 
 ## Why It Is Included
@@ -50,10 +50,14 @@ acceleration before initialization counting or filter-state commit. It does not
 add a sensor-unit-dependent physical acceleration bound or rewrite the ESKF
 model. Invalid-only initialization emits no odometry and a later valid epoch
 can still initialize normally. The original valid-input state and covariance
-fixture remains numerically unchanged. The local commit is not pushed; recover
-it from this worktree or an explicitly exported bundle. Roll back the exception
-by restoring the final-freeze gitlink `69f1070328c431f4c7b8bd586eca074141da3aae`.
+fixture remains numerically unchanged. Roll back AUD-059 by restoring the
+final-freeze gitlink `69f1070328c431f4c7b8bd586eca074141da3aae`.
 Async/adaptive still contain the unselected AUD-046 measurement defect.
+
+The confirmed and staging branches pin a separate AUD-052 deskew fix
+(`8fb3296dba33b8924bd8e92c15df88e0a3e246dc`). It is not the main gitlink.
+Before adopting it, publish that exact commit on the maintained fork and
+verify a fresh recursive checkout. Keep the AUD-059 pin on main until then.
 
 The inspected upstream source publishes `/Odometry` with
 `child_frame_id=body` and also broadcasts the same pose on `/tf`. Phase 2A

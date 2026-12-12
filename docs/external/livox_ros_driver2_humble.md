@@ -58,8 +58,8 @@ If GitHub is unavailable on the target network, use an explicitly reviewed Livox
 Fresh clones should include submodules:
 
 ```bash
-git clone --recurse-submodules https://gitee.com/qiheiovo/rm2027_navigation.git
-cd rm2027_navigation
+git clone --recurse-submodules git@github.com:qiheiouo/rm2027_nav.git rm2027_navigation_clean
+cd rm2027_navigation_clean
 ```
 
 If the repository was cloned without submodules:
@@ -108,20 +108,13 @@ roll back both local exceptions by restoring the original intake pin.
 
 ## Build Notes
 
-With Livox-SDK2 installed:
+The [Humble Docker build](../operations/docker_usage.md#validate-packages)
+includes Livox-SDK2 and excludes the Jazzy-only simulation from rosdep and colcon.
+Skipping the driver alone leaves FAST-LIO and the MID360 bridge without their
+message dependency. For an SDK-free check, select independent packages explicitly.
 
 ```bash
-source /opt/ros/humble/setup.bash
-sudo apt-get update
-rosdep update
-rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install
-```
-
-Without Livox-SDK2, non-hardware packages can still be checked by skipping the driver:
-
-```bash
-colcon build --symlink-install --packages-skip livox_ros_driver2
+colcon build --base-paths src --symlink-install --packages-select rm_competition_interfaces rm_system_monitor
 ```
 
 ## Boundary Rules

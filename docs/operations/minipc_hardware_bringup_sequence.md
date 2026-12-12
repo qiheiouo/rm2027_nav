@@ -14,26 +14,27 @@ profiles in the same domain.
 ## 0. Environment
 
 ```bash
-git clone https://gitee.com/qiheiovo/rm2027_navigation.git
-cd rm2027_navigation
-git submodule update --init --recursive
+git clone --recurse-submodules git@github.com:qiheiouo/rm2027_nav.git rm2027_navigation_clean
+cd rm2027_navigation_clean
 docker compose -f docker/docker-compose.yml build
-docker compose -f docker/docker-compose.yml run --rm rm2027_navigation
+docker compose -f docker/docker-compose.yml run --rm rm2027_nav
 ```
 
-Inside the container:
+In the Humble container, exclude the Jazzy-only simulation from dependency
+resolution and compilation. Keep the [build environments separate](docker_usage.md#start-shell).
 
 ```bash
 source /opt/ros/humble/setup.bash
-rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install
+mapfile -t humble_paths < <(colcon list --base-paths src --packages-ignore rm_new_car_simulation --paths-only)
+rosdep install --from-paths "${humble_paths[@]}" --ignore-src -r -y
+colcon build --base-paths src --symlink-install --packages-ignore rm_new_car_simulation
 source install/setup.bash
 ```
 
 Acceptance:
 
-- all packages build;
-- `ros2 pkg list | grep rm_` shows the project packages;
+- all selected Humble packages build.
+- `ros2 pkg list | grep rm_` shows the project packages.
 - no real hardware launch has been started yet.
 
 ## 1. Passive Driver Check
