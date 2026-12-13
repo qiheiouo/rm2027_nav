@@ -86,4 +86,8 @@ Phase 2 connects to real serial hardware and should keep the protocol compatible
 
 ## 新车软件集成限制（2026-10-12）
 
-V2测试只用dry-run与显式MCU fixture，无设备。原V2节点仍缺AUD-003最终授权，不得与Nav2接入硬件；本轮未迁入Modify候选。mask/heartbeat/ready不是autonomous mode来源，真实mode与物理停止仍待验。见[新车软件合同](new_car_software_20261012.md)。
+V2 软件测试只用 dry-run 与显式 MCU fixture，无设备。当前 main 已集成
+[AUD-003 最终编码守卫](aud003_final_motion_authority_20261018.md)，正准入仅限 dry-run，
+默认 DISABLED；真实 mode、Mission/Goal owner/session 和硬件 profile 仍未闭合。
+mask/heartbeat/ready 不是 autonomous mode 来源，真实物理停止仍待验。
+见[新车软件合同](new_car_software_20261012.md)。

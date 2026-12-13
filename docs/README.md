@@ -90,6 +90,7 @@ docs/
 
 ## 研究与证据入口
 
+- [历史问题第二轮对账（2026-10-24）](validation/historical_debt_round2_20261024.md)：61 项 AUD 在当前 main 的处置、独立候选分支、Z-Localization 缺口和硬件采集清单。
 - [动态预测与避障完整研究结论](dynamic_navigation/dynamic_obstacle_prediction_full_history_20261004.md)：R1 至 Temporal MPC 的冻结边界。
 - [critic 观察直径实验](dynamic_obstacle_critic/observation_diameter_consumption_experiment.md)与[冻结验证](dynamic_obstacle_critic/validation.md)：保留失败、未知和默认关闭边界。
 - [NEU 定位/控制二次审计](research/neu_localization_controller_second_audit_20261007.md)、[开源路线调研](research/open_source_research_2027.md)：调研与计划，不是实现或部署接受。

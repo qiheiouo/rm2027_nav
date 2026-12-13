@@ -321,11 +321,18 @@ this batch. Explicit test-only Mission mocks publish the new status interface.
 
 ## 新车软件集成入口（2026-10-12）
 
-`new_car_software.launch.py`默认inventory、零节点，active模式显式enable_test。Humble的bundle_no_input和独立v2_protocol、Jazzy/Gazebo8的S2各自验证，不能混成硬件栈；AUD-003仍Modify且未迁入。第一版候选链/owner/禁用条件见[合同](../contracts/new_car_software_20261012.md)，实测见[集成结果](../new_car_software_saved_20261012.md)。实车无校准/授权前仅准备数据与独立急停验收。
+`new_car_software.launch.py` 默认 inventory、零节点，active 模式显式 enable_test。
+Humble 的 bundle_no_input、独立 v2_protocol 与 Jazzy/Gazebo8 的 S2 分别验证。
+当前 main 已含 AUD-003 最终 V2 dry-run 守卫，默认 DISABLED，普通 `/cmd_vel` 不能取得
+正准入；`motion_test_mode=true && dry_run=false` 被拒绝。真实 mode producer、Mission/Goal
+owner/session、受管来源及硬件 profile 仍未闭合。合同见[新车软件合同](../contracts/new_car_software_20261012.md)，
+软件证据见[新仓独立回归](../new_repository_independent_software_regression_20261021.md)，
+本轮状态见[历史问题对账](../validation/historical_debt_round2_20261024.md)。
 
 ### 2026-10-13 local dual closure
 
 The two `*_source_reference` / `*_stable_epoch_pending` configs in rm_lio_bringup
 are opt-in software fixtures, not a combined hardware navigation profile.
-The existing dual experiment remains default-disabled. The published baseline
-and AUD-003 prohibition are unchanged; see [stage freeze](../new_car_stage_freeze_20261013.md).
+The existing dual experiment remains default-disabled. The dated
+[stage freeze](../new_car_stage_freeze_20261013.md) describes the earlier candidate;
+current AUD-003 dry-run support is described above. Hardware positive admission remains unavailable.

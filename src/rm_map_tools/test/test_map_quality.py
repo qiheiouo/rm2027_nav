@@ -60,6 +60,21 @@ def _make_bundle(tmp_path: Path) -> Path:
     )
 
 
+@pytest.mark.parametrize("negate,occupied,free", [(0, 0.8, 0.4), (1, 0.6, 0.2)])
+def test_trinary_threshold_equality_is_unknown(tmp_path, negate, occupied, free):
+    (tmp_path / "thresholds.pgm").write_bytes(b"P5\n256 1\n255\n" + bytes(range(256)))
+    path = tmp_path / "thresholds.yaml"
+    path.write_text(yaml.safe_dump({
+        "image": "thresholds.pgm", "resolution": 0.05, "origin": [0, 0, 0],
+        "negate": negate, "occupied_thresh": occupied, "free_thresh": free,
+    }))
+    image = load_occupancy_image(path)
+    assert image.unknown[0, [51, 153]].all()
+    occupied_side, free_side = (50, 154) if negate == 0 else (154, 50)
+    assert image.occupied[0, occupied_side]
+    assert image.free[0, free_side]
+
+
 def test_world_to_pgm_handles_row_flip_and_nonzero_yaw() -> None:
     occupancy = OccupancyImage(
         pixels=np.zeros((2, 3), dtype=np.uint8),

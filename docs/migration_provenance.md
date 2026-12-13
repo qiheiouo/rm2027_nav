@@ -1,5 +1,17 @@
 # RM2027 本地迁移候选来源记录
 
+## 当前阅读边界（2026-10-24）
+
+下文“候选/本阶段/本地唯一”等描述记录迁移当时状态，不是当前运行清单。
+新 GitHub `qiheiouo/rm2027_nav` 已成为正式开发入口；独立软件回归已于
+[2026-10-21 完成](new_repository_independent_software_regression_20261021.md)。
+旧本地仓已退役，处置记录在 `/home/qihei/projects/rm2027_navigation_legacy_archive/README.md`；
+dynamic WIP 已选择性保存到新仓的独立实验分支，R4 分析补丁留在该最小归档。
+旧 raw manifest 仅证明当时指纹；原始过程数据未整体迁入，不承诺原绝对路径仍存在。
+`migration_asset_manifest.tsv` 和 `migration_unresolved_links.tsv` 是迁入快照的来源记录，
+不应随当前文件移动而改写历史 blob/hash，也不能当作当前运行文件 inventory。
+当前分支、冻结和缺口以[第二轮历史问题对账](validation/historical_debt_round2_20261024.md)为准。
+
 ## 状态与边界
 
 - 候选状态：**Dependency Migration Candidate（持久化本地候选）**。

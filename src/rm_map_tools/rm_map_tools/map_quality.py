@@ -217,8 +217,9 @@ def load_occupancy_image(yaml_path: str | Path) -> OccupancyImage:
 
     normalized = pixels.astype(np.float64) / float(max_value)
     probability = normalized if negate else 1.0 - normalized
-    occupied = probability >= occupied_threshold
-    free = probability <= free_threshold
+    # Nav2 trinary loading leaves values equal to either threshold unknown.
+    occupied = probability > occupied_threshold
+    free = probability < free_threshold
     unknown = ~(occupied | free)
     return OccupancyImage(
         pixels=pixels,

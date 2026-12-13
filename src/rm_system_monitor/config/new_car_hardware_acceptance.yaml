@@ -39,7 +39,7 @@ preflight:
     - path: motion_authority
       expected: Software_Go
       blocks_before_step: 6
-      reason: AUD-003 dry-run守卫尚未进入当前候选或软件证据不足
+      reason: 此门仅核对AUD-003 dry-run软件证据；硬件profile另由formal_profile_available阻塞
     - path: hardware_candidate.calibration_file
       expected: not_null
       blocks_before_step: 4

@@ -16,6 +16,11 @@ It validates:
 The included `phase2e_test` bundle is synthetic and must never be deployed.
 Real hardware bringup should eventually require an `approved` bundle.
 
+The quality analyzer and map-server comparison use Nav2's strict trinary
+thresholds: a value equal to either threshold remains unknown (AUD-044).
+The mapping session and sampler handle SIGINT/SIGTERM as normal shutdown,
+including a context already stopped by ROS (AUD-034).
+
 ```bash
 ros2 run rm_map_tools validate_map_bundle \
   /path/to/map.bundle.yaml --require-approved
